@@ -2,8 +2,13 @@ import os
 from flask import Flask, request, jsonify
 from google import genai
 
+# check if API key exists
+API_KEY = os.getenv("GOOGLE_API_KEY")
+if not API_KEY:
+    raise EnvironmentError("GOOGLE_API_KEY is not set")
+
 # setting up google gemini api client
-client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
+client = genai.Client(api_key=API_KEY)
 
 app = Flask(__name__)
 

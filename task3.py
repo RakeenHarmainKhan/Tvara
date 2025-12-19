@@ -1,6 +1,7 @@
 from sentence_transformers import SentenceTransformer
 from pypdf import PdfReader
 import numpy as np
+import os
 
 #using intfloat/e5-small-v2 model from huggingface
 model = SentenceTransformer('intfloat/e5-small-v2')
@@ -14,7 +15,13 @@ model = SentenceTransformer('intfloat/e5-small-v2')
 # ]]
 
 # using reader to read pdf file
-reader = PdfReader("RakeenHarmainKhan_Resume_AIML.pdf")
+pdf_path = "RakeenHarmainKhan_Resume_AIML.pdf"
+
+# check if PDF exists
+if not os.path.exists(pdf_path):
+    raise FileNotFoundError(f"PDF file not found: {pdf_path}")
+
+reader = PdfReader(pdf_path)
 
 # extracting text from each page and joining them into a single string
 full_text = "\n".join(
