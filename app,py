@@ -2,28 +2,30 @@ import os
 from flask import Flask, request, jsonify
 from google import genai
 
-os.environ["GOOGLE_API_KEY"] = "AIzaSyDR1jjOrwTG1ZHUnXZUmA2cm0PwjmgvuZg"
+# setting up google gemini api client
 client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
 
 app = Flask(__name__)
-# response = client.models.generate_content(
-#     model="gemini-3-flash-preview",
-#     contents="Explain how AI works in a few words",
-# )
 
+# endpoint to generate content using google gemini api
 @app.route('/generate', methods=['POST'])
 def generate():
 
+    # getting prompt from request json
     data= request.get_json()
     prompt = data['prompt']
 
+    # checking if prompt is provided, if not return error
     if not prompt:
         return {"error": "Prompt is required"}, 400
     
+    # generating content using google gemini api
     response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents=prompt,
-)
+    )
+
+    # returning the content as response in json format
     return jsonify({"response": response.text})
 
 if __name__ == '__main__':
