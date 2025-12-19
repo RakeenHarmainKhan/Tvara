@@ -1,6 +1,6 @@
 
-## Task 1: Leet Q142
-Open DSA.ipynb to view the soln, copy and paste it in https://leetcode.com/problems/linked-list-cycle-ii/description/
+## Task 1: Leetcode Q142
+Open DSA.ipynb to view the solution to https://leetcode.com/problems/linked-list-cycle-ii/description/ , 
 
 ## Task 2: Gemini API Integration (Flask)
 
